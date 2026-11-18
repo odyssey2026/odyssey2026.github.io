@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="100%" height="100%">
+  <!-- Background -->
+  <rect width="800" height="400" fill="#f8f9fa" rx="12" />
+
+  <!-- Title -->
+  <text x="400" y="40" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#202124" text-anchor="middle">Cómo funcionan los Embeddings: Texto a Vectores</text>
+
+  <!-- Left: Text Inputs -->
+  <g transform="translate(50, 100)">
+    <rect x="0" y="0" width="200" height="60" rx="8" fill="#e8f0fe" stroke="#1a73e8" stroke-width="2" />
+    <text x="100" y="35" font-family="Arial, sans-serif" font-size="16" fill="#1a73e8" text-anchor="middle">"¿Qué es la vida?"</text>
+
+    <rect x="0" y="100" width="200" height="60" rx="8" fill="#e8f0fe" stroke="#1a73e8" stroke-width="2" />
+    <text x="100" y="135" font-family="Arial, sans-serif" font-size="16" fill="#1a73e8" text-anchor="middle">"Propósito de existir"</text>
+
+    <rect x="0" y="200" width="200" height="60" rx="8" fill="#fce8e6" stroke="#d93025" stroke-width="2" />
+    <text x="100" y="235" font-family="Arial, sans-serif" font-size="16" fill="#d93025" text-anchor="middle">"Cómo hacer pastel"</text>
+  </g>
+
+  <!-- Arrows to Model -->
+  <g stroke="#5f6368" stroke-width="2" marker-end="url(#arrow)">
+    <line x1="260" y1="130" x2="330" y2="130" />
+    <line x1="260" y1="230" x2="330" y2="200" />
+    <line x1="260" y1="330" x2="330" y2="270" />
+  </g>
+
+  <!-- Middle: Model -->
+  <g transform="translate(340, 100)">
+    <rect x="0" y="0" width="120" height="260" rx="12" fill="#34a853" />
+    <text x="60" y="120" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#ffffff" text-anchor="middle">Gemini</text>
+    <text x="60" y="150" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">Embedding</text>
+    <text x="60" y="180" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#ffffff" text-anchor="middle">Model</text>
+  </g>
+
+  <!-- Arrows to Vectors -->
+  <g stroke="#5f6368" stroke-width="2" marker-end="url(#arrow)">
+    <line x1="470" y1="130" x2="540" y2="130" />
+    <line x1="470" y1="200" x2="540" y2="230" />
+    <line x1="470" y1="270" x2="540" y2="330" />
+  </g>
+
+  <!-- Right: Vectors & Similarity -->
+  <g transform="translate(550, 100)">
+    <!-- Vector 1 -->
+    <rect x="0" y="0" width="200" height="60" rx="8" fill="#e8eaed" stroke="#5f6368" stroke-width="2" />
+    <text x="100" y="35" font-family="monospace" font-size="14" fill="#202124" text-anchor="middle">[0.12, 0.45, -0.3...]</text>
+
+    <!-- Vector 2 -->
+    <rect x="0" y="100" width="200" height="60" rx="8" fill="#e8eaed" stroke="#5f6368" stroke-width="2" />
+    <text x="100" y="135" font-family="monospace" font-size="14" fill="#202124" text-anchor="middle">[0.14, 0.42, -0.2...]</text>
+
+    <!-- Vector 3 -->
+    <rect x="0" y="200" width="200" height="60" rx="8" fill="#e8eaed" stroke="#5f6368" stroke-width="2" />
+    <text x="100" y="235" font-family="monospace" font-size="14" fill="#202124" text-anchor="middle">[-0.8, -0.1, 0.9...]</text>
+
+    <!-- Cosine Similarity Indicators -->
+    <path d="M 210 30 Q 230 80 210 130" fill="none" stroke="#1a73e8" stroke-width="3" stroke-dasharray="5,5" />
+    <text x="240" y="85" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1a73e8">Similitud Alta (≈1)</text>
+
+    <path d="M 210 130 Q 250 200 210 230" fill="none" stroke="#d93025" stroke-width="3" stroke-dasharray="5,5" />
+    <text x="260" y="185" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#d93025">Similitud Baja (≈0)</text>
+  </g>
+
+  <!-- Arrow Definition -->
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#5f6368" />
+    </marker>
+  </defs>
+</svg>
