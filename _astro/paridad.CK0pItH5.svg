@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="100%" height="100%">
+  <rect width="800" height="400" fill="#f8f9fa"/>
+  <text x="400" y="50" font-family="Arial, sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#333">La ilusión de la réplica exacta</text>
+
+  <g transform="translate(100, 100)">
+    <rect x="0" y="0" width="250" height="200" rx="10" fill="#e9ecef" stroke="#adb5bd" stroke-width="2"/>
+    <text x="125" y="40" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="#495057">Staging</text>
+
+    <rect x="25" y="60" width="200" height="30" rx="5" fill="#fff" stroke="#dee2e6"/>
+    <text x="125" y="80" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#6c757d">BBDD: PostgreSQL 14 (Mini)</text>
+
+    <rect x="25" y="100" width="200" height="30" rx="5" fill="#fff" stroke="#dee2e6"/>
+    <text x="125" y="120" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#6c757d">Datos: Anónimos (1GB)</text>
+
+    <rect x="25" y="140" width="200" height="30" rx="5" fill="#fff" stroke="#dee2e6"/>
+    <text x="125" y="160" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#6c757d">Carga: 2 req/s</text>
+  </g>
+
+  <g transform="translate(450, 100)">
+    <rect x="0" y="0" width="250" height="200" rx="10" fill="#fff3cd" stroke="#ffe69c" stroke-width="2"/>
+    <text x="125" y="40" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="#664d03">Producción</text>
+
+    <rect x="25" y="60" width="200" height="30" rx="5" fill="#fff" stroke="#ffe69c"/>
+    <text x="125" y="80" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#664d03">BBDD: PostgreSQL 16 (Cluster)</text>
+
+    <rect x="25" y="100" width="200" height="30" rx="5" fill="#fff" stroke="#ffe69c"/>
+    <text x="125" y="120" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#664d03">Datos: Reales (2TB)</text>
+
+    <rect x="25" y="140" width="200" height="30" rx="5" fill="#fff" stroke="#ffe69c"/>
+    <text x="125" y="160" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#664d03">Carga: 5000 req/s</text>
+  </g>
+
+  <path d="M 370 200 L 430 200" stroke="#dc3545" stroke-width="4" stroke-dasharray="10,5"/>
+  <path d="M 420 190 L 435 200 L 420 210" fill="#dc3545"/>
+  <text x="400" y="180" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#dc3545">Falsa confianza</text>
+</svg>
