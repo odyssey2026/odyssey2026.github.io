@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="100%" height="100%">
+  <defs>
+    <style>
+      .bg { fill: #0f172a; rx: 12px; }
+      .title { font-family: system-ui, -apple-system, sans-serif; font-size: 18px; font-weight: 700; fill: #f8fafc; }
+      .card-bg { fill: #1e293b; stroke: #334155; stroke-width: 1.5px; rx: 8px; }
+      .card-title { font-family: system-ui, -apple-system, sans-serif; font-size: 15px; font-weight: 700; fill: #38bdf8; }
+      .card-subtitle { font-family: system-ui, -apple-system, sans-serif; font-size: 12px; fill: #94a3b8; }
+      .pill { font-family: system-ui, -apple-system, sans-serif; font-size: 11px; font-weight: 600; }
+      .pill-service { fill: #0284c7; }
+      .pill-job { fill: #d97706; }
+      .pill-worker { fill: #059669; }
+      .label-text { font-family: system-ui, -apple-system, sans-serif; font-size: 12px; fill: #e2e8f0; }
+      .arrow { stroke: #64748b; stroke-width: 1.5px; stroke-dasharray: 4 3; fill: none; }
+      .arrow-solid { stroke: #38bdf8; stroke-width: 2px; fill: none; }
+      .badge { font-family: system-ui, -apple-system, sans-serif; font-size: 10px; font-weight: 600; fill: #f1f5f9; }
+    </style>
+  </defs>
+
+  <!-- Background container -->
+  <rect width="800" height="420" class="bg" />
+
+  <!-- Diagram Title -->
+  <text x="40" y="42" class="title">Cloud Run: Comparativa de Modelos de Ejecución</text>
+
+  <!-- COLUMN 1: Services -->
+  <g transform="translate(40, 75)">
+    <rect width="220" height="305" class="card-bg" />
+    <rect x="16" y="18" width="70" height="20" rx="10" class="pill-service" />
+    <text x="51" y="32" text-anchor="middle" class="badge">SERVICES</text>
+    <text x="16" y="62" class="card-title">Peticiones HTTP</text>
+    <text x="16" y="80" class="card-subtitle">Entrada web y webhooks</text>
+
+    <!-- Flow graphics -->
+    <rect x="25" y="105" width="170" height="36" rx="6" fill="#0f172a" stroke="#0284c7" stroke-width="1" />
+    <text x="110" y="127" text-anchor="middle" class="label-text">Cliente HTTP / API</text>
+
+    <path d="M 110 141 L 110 175" class="arrow-solid" />
+    <polygon points="106,173 110,180 114,173" fill="#38bdf8" />
+
+    <rect x="25" y="182" width="170" height="48" rx="6" fill="#0369a1" fill-opacity="0.2" stroke="#38bdf8" stroke-width="1.5" />
+    <text x="110" y="202" text-anchor="middle" class="label-text" font-weight="600">Instancias Servidor</text>
+    <text x="110" y="218" text-anchor="middle" class="card-subtitle">Autoescalado 0 ➔ N</text>
+
+    <!-- Details -->
+    <text x="16" y="260" class="card-subtitle">• Endpoint HTTPS único</text>
+    <text x="16" y="278" class="card-subtitle">• Facturado por petición o inst.</text>
+  </g>
+
+  <!-- COLUMN 2: Jobs -->
+  <g transform="translate(290, 75)">
+    <rect width="220" height="305" class="card-bg" />
+    <rect x="16" y="18" width="55" height="20" rx="10" class="pill-job" />
+    <text x="43.5" y="32" text-anchor="middle" class="badge">JOBS</text>
+    <text x="16" y="62" class="card-title" fill="#fbbf24">Tareas Batch</text>
+    <text x="16" y="80" class="card-subtitle">Ejecución hasta completar</text>
+
+    <!-- Flow graphics -->
+    <rect x="25" y="105" width="170" height="36" rx="6" fill="#0f172a" stroke="#d97706" stroke-width="1" />
+    <text x="110" y="127" text-anchor="middle" class="label-text">Cloud Scheduler / CLI</text>
+
+    <path d="M 110 141 L 110 175" class="arrow-solid" stroke="#fbbf24" />
+    <polygon points="106,173 110,180 114,173" fill="#fbbf24" />
+
+    <rect x="25" y="182" width="170" height="48" rx="6" fill="#b45309" fill-opacity="0.2" stroke="#fbbf24" stroke-width="1.5" />
+    <text x="110" y="202" text-anchor="middle" class="label-text" font-weight="600">Tareas en Paralelo</text>
+    <text x="110" y="218" text-anchor="middle" class="card-subtitle">Inicia ➔ Procesa ➔ Termina</text>
+
+    <!-- Details -->
+    <text x="16" y="260" class="card-subtitle">• Sin endpoint HTTP</text>
+    <text x="16" y="278" class="card-subtitle">• Ideal para scripts y lotes</text>
+  </g>
+
+  <!-- COLUMN 3: Worker Pools -->
+  <g transform="translate(540, 75)">
+    <rect width="220" height="305" class="card-bg" stroke="#10b981" stroke-width="2" />
+    <rect x="16" y="18" width="100" height="20" rx="10" class="pill-worker" />
+    <text x="66" y="32" text-anchor="middle" class="badge">WORKER POOLS</text>
+    <text x="16" y="62" class="card-title" fill="#34d399">Trabajo Continuo</text>
+    <text x="16" y="80" class="card-subtitle">Cargas sin HTTP (Pull)</text>
+
+    <!-- Flow graphics -->
+    <rect x="25" y="105" width="170" height="36" rx="6" fill="#0f172a" stroke="#10b981" stroke-width="1" />
+    <text x="110" y="127" text-anchor="middle" class="label-text">Pub/Sub / Kafka / Queues</text>
+
+    <path d="M 110 141 L 110 175" class="arrow-solid" stroke="#34d399" />
+    <polygon points="106,173 110,180 114,173" fill="#34d399" />
+
+    <rect x="25" y="182" width="170" height="48" rx="6" fill="#047857" fill-opacity="0.2" stroke="#34d399" stroke-width="1.5" />
+    <text x="110" y="202" text-anchor="middle" class="label-text" font-weight="600">Workers Always-On</text>
+    <text x="110" y="218" text-anchor="middle" class="card-subtitle">Manual / CREMA (KEDA)</text>
+
+    <!-- Details -->
+    <text x="16" y="260" class="card-subtitle">• Sin URL ni puerto público</text>
+    <text x="16" y="278" class="card-subtitle">• Escalado por lag de cola</text>
+  </g>
+</svg>
