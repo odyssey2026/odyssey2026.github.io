@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" style="background-color: transparent; font-family: monospace;">
+    <!-- Definitions for markers and filters -->
+    <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#666" />
+        </marker>
+        <style>
+            .text { font-family: system-ui, -apple-system, sans-serif; fill: currentColor; }
+            .title { font-weight: bold; font-size: 18px; }
+            .subtitle { font-size: 14px; fill: #666; }
+            .box { fill: none; stroke: currentColor; stroke-width: 2; rx: 4; }
+            .scanned-box { fill: #fca5a5; fill-opacity: 0.2; stroke: #ef4444; stroke-width: 2; rx: 4; }
+            .pruned-box { fill: #d1d5db; fill-opacity: 0.1; stroke: #9ca3af; stroke-width: 1; stroke-dasharray: 4; rx: 4; }
+            .pruned-text { fill: #9ca3af; text-decoration: line-through; }
+            .highlight-text { fill: #ef4444; font-weight: bold; }
+
+            /* Dark mode support */
+            @media (prefers-color-scheme: dark) {
+                .subtitle { fill: #aaa; }
+                .pruned-box { stroke: #6b7280; }
+                .pruned-text { fill: #6b7280; }
+                .highlight-text { fill: #f87171; }
+                .scanned-box { stroke: #f87171; }
+                .box { stroke: #e5e7eb; }
+            }
+        </style>
+    </defs>
+
+    <!-- LEFT SIDE: FULL TABLE SCAN -->
+    <g transform="translate(50, 40)">
+        <text x="150" y="0" class="text title" text-anchor="middle">Tabla Sin Particionar</text>
+        <text x="150" y="20" class="text subtitle" text-anchor="middle">Full Table Scan = Mayor Costo</text>
+
+        <!-- Query Context -->
+        <rect x="0" y="40" width="300" height="40" class="box" stroke-dasharray="2" />
+        <text x="10" y="65" class="text" font-size="12">WHERE fecha = '2026-11-01'</text>
+
+        <!-- Table Storage Blocks (All Scanned) -->
+        <g transform="translate(0, 100)">
+            <rect x="0" y="0" width="300" height="40" class="scanned-box" />
+            <text x="150" y="25" class="text highlight-text" text-anchor="middle" font-size="12">Bloque 1 (2026-10-30): Escaneado</text>
+
+            <rect x="0" y="50" width="300" height="40" class="scanned-box" />
+            <text x="150" y="75" class="text highlight-text" text-anchor="middle" font-size="12">Bloque 2 (2026-10-31): Escaneado</text>
+
+            <rect x="0" y="100" width="300" height="40" class="scanned-box" />
+            <text x="150" y="125" class="text highlight-text" text-anchor="middle" font-size="12">Bloque 3 (2026-11-01): Escaneado (Match)</text>
+
+            <rect x="0" y="150" width="300" height="40" class="scanned-box" />
+            <text x="150" y="175" class="text highlight-text" text-anchor="middle" font-size="12">Bloque 4 (2026-11-02): Escaneado</text>
+        </g>
+
+        <!-- Billing result -->
+        <text x="150" y="320" class="text highlight-text" text-anchor="middle" font-size="14" font-weight="bold">Facturado: 100% de la tabla</text>
+    </g>
+
+    <!-- Divider -->
+    <line x1="400" y1="20" x2="400" y2="380" stroke="#9ca3af" stroke-width="1" stroke-dasharray="4" />
+
+    <!-- RIGHT SIDE: PARTITIONED/CLUSTERED -->
+    <g transform="translate(450, 40)">
+        <text x="150" y="0" class="text title" text-anchor="middle">Particionada / Clusterizada</text>
+        <text x="150" y="20" class="text subtitle" text-anchor="middle">Pruning = Menor Costo</text>
+
+        <!-- Query Context -->
+        <rect x="0" y="40" width="300" height="40" class="box" stroke-dasharray="2" />
+        <text x="10" y="65" class="text" font-size="12">WHERE fecha = '2026-11-01'</text>
+
+        <!-- Table Storage Blocks (Pruned) -->
+        <g transform="translate(0, 100)">
+            <rect x="0" y="0" width="300" height="40" class="pruned-box" />
+            <text x="150" y="25" class="text pruned-text" text-anchor="middle" font-size="12">Partición 2026-10-30: Ignorada (Pruned)</text>
+
+            <rect x="0" y="50" width="300" height="40" class="pruned-box" />
+            <text x="150" y="75" class="text pruned-text" text-anchor="middle" font-size="12">Partición 2026-10-31: Ignorada (Pruned)</text>
+
+            <!-- Only this block is scanned -->
+            <rect x="0" y="100" width="300" height="40" class="scanned-box" style="stroke: #10b981; fill: #10b981; fill-opacity: 0.2;" />
+            <text x="150" y="125" class="text" text-anchor="middle" font-size="12" style="fill: #10b981; font-weight: bold;">Partición 2026-11-01: Escaneada</text>
+
+            <rect x="0" y="150" width="300" height="40" class="pruned-box" />
+            <text x="150" y="175" class="text pruned-text" text-anchor="middle" font-size="12">Partición 2026-11-02: Ignorada (Pruned)</text>
+        </g>
+
+        <!-- Billing result -->
+        <text x="150" y="320" class="text" text-anchor="middle" font-size="14" font-weight="bold" style="fill: #10b981;">Facturado: 25% de la tabla</text>
+    </g>
+</svg>
